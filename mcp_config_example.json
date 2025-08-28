@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "vertex-ai-search": {
+      "command": "node",
+      "args": ["/path/to/vertex-ai-mcp-server/build/index_minimal.js"],
+      "env": {
+        "AI_PROVIDER": "vertex",
+        "GOOGLE_CLOUD_PROJECT": "your-project-id",
+        "GOOGLE_CLOUD_LOCATION": "us-central1",
+        "VERTEX_MODEL_ID": "gemini-2.5-flash-lite",
+        "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/your/credentials.json",
+        "AI_TEMPERATURE": "0.0",
+        "AI_MAX_OUTPUT_TOKENS": "8192"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "answer_query_websearch",
+        "answer_query_direct"
+      ]
+    },
+    "vertex-ai-search-gemini": {
+      "command": "node", 
+      "args": ["/path/to/vertex-ai-mcp-server/build/index_minimal.js"],
+      "env": {
+        "AI_PROVIDER": "gemini",
+        "GEMINI_API_KEY": "your-api-key",
+        "GEMINI_MODEL_ID": "gemini-2.5-flash-lite",
+        "AI_TEMPERATURE": "0.0",
+        "AI_MAX_OUTPUT_TOKENS": "8192"
+      },
+      "disabled": true,
+      "autoApprove": [
+        "answer_query_websearch",
+        "answer_query_direct",
+        "save_answer_query_websearch",
+        "save_answer_query_direct"
+      ]
+    }
+  }
+}
